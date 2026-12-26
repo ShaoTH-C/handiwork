@@ -75,7 +75,7 @@ The controller normally rolls a 3° lean in 0.8 s. Once the lateral estimate is 
 python bench/paired.py
 ```
 
-[The experiment](bench/paired.py) pairs seeds 1001–1005 across two searches in the same Panda cell. The nominal board and part poses stay fixed. The simulated camera samples offsets uniformly within the specified bound on each lateral axis. Each job has a 90 s simulated limit, a 25 mm hole depth and 0.1 mm clearance per side. The spiral uses a 7° lean, a 2.4 mm pitch and a commanded speed of 12 mm/s. Both strategies share the insertion and seat checks.
+[The experiment](bench/paired.py) pairs seeds 1001–1005 across two searches in the same Panda cell. The nominal board and part poses stay fixed. The simulated camera draws a uniform bias on each lateral axis, then adds Gaussian jitter with a standard deviation of 0.1 mm per reading. The bounds in the table and figure apply to the bias alone. Each job has a 90 s simulated limit, a 25 mm hole depth and 0.1 mm clearance per side. The spiral uses a 7° lean, a 2.4 mm pitch and a commanded speed of 12 mm/s. Both strategies share the insertion and seat checks.
 
 ![Insertion trials](docs/results.svg)
 
@@ -83,7 +83,7 @@ python bench/paired.py
 
 Each row below contains five trials per method. Values are ordered **contact belief / spiral**. The peak column gives the largest reported force magnitude across the five trials.
 
-| Error bound per axis (mm) | Friction | Median time (s) | Median lateral travel (mm) | Peak force (N) |
+| Bias bound per axis (mm) | Friction | Median time (s) | Median lateral travel (mm) | Peak force (N) |
 |---:|---:|---:|---:|---:|
 | ±2.5 | 0.3 | 3.008 / 3.932 | 6.01 / 13.28 | 22.27 / 56.08 |
 | ±5.0 | 0.3 | 3.291 / 4.041 | 11.13 / 16.27 | 16.32 / 28.81 |
