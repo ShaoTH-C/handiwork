@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hw-types",
+    "crates/hw-arm",
+    "crates/hw-plan",
+    "crates/hw-skill",
+    "crates/hw-scene",
+    "crates/hw-py",
+    "crates/handiwork",
+]
+default-members = [
+    "crates/hw-types",
+    "crates/hw-arm",
+    "crates/hw-plan",
+    "crates/hw-skill",
+    "crates/hw-scene",
+    "crates/handiwork",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/ShaoTH-C/handiwork"
+
+[workspace.dependencies]
+hw-types = { path = "crates/hw-types", version = "0.1.0" }
+hw-arm = { path = "crates/hw-arm", version = "0.1.0" }
+hw-plan = { path = "crates/hw-plan", version = "0.1.0" }
+hw-skill = { path = "crates/hw-skill", version = "0.1.0" }
+hw-scene = { path = "crates/hw-scene", version = "0.1.0" }
+# Keep deterministic scalar rounding.
+nalgebra = { version = "0.33", default-features = false, features = ["alloc", "libm-force"] }
+libm = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pyo3 = { version = "0.30", features = ["abi3-py311"] }
+
+[workspace.lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+large_enum_variant = "allow"
+excessive_precision = "allow"
+
+[profile.release]
+opt-level = 3
+codegen-units = 4
+
+[profile.dev]
+opt-level = 2
+debug = "line-tables-only"

@@ -1,0 +1,13 @@
+{
+  "scene": {
+    "board": { "pose": [0.52, 0, 0, 1, 0, 0, 0] },
+    "fixtures": [
+      { "name": "hole_a", "kind": "hole", "at": [-0.04, 0.0], "radius": 0.008, "clearance": 0.0005, "depth": 0.025 }
+    ],
+    "parts": [
+      { "name": "peg16", "kind": "peg", "radius": 0.008, "length": 0.06, "pose": [0.45, 0.22, 0, 1, 0, 0, 0] }
+    ]
+  },
+  "goals": [ { "pred": "inserted", "part": "peg16", "feature": "hole_a" } ],
+  "options": { "search": "belief", "camera_error": 0.005 }
+}

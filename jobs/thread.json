@@ -1,0 +1,13 @@
+{
+  "scene": {
+    "board": { "pose": [0.52, 0, 0, 1, 0, 0, 0] },
+    "fixtures": [
+      { "name": "bolt", "kind": "bolt", "at": [-0.02, 0.0], "d": 0.024, "pitch": 0.003, "length": 0.03 }
+    ],
+    "parts": [
+      { "name": "nut24", "kind": "nut", "d": 0.024, "pitch": 0.003, "flank_clearance": 0.00015, "height": 0.012, "pose": [0.46, -0.22, 0, 1, 0, 0, 0] }
+    ]
+  },
+  "goals": [ { "pred": "threaded", "part": "nut24", "feature": "bolt" } ],
+  "options": { "search": "belief", "camera_error": 0.005 }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "hw-py"
+description = "Python module of handiwork"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+hw-types.workspace = true
+hw-arm.workspace = true
+hw-plan.workspace = true
+hw-skill.workspace = true
+hw-scene.workspace = true
+serde_json.workspace = true
+pyo3.workspace = true

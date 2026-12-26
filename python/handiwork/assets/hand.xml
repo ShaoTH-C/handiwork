@@ -1,0 +1,80 @@
+<!-- The hand of franka_emika_panda in MuJoCo Menagerie, Apache-2.0, changed: README.md next to this file. -->
+<mujoco model="hand">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.0005" cone="elliptic" impratio="30" integrator="implicitfast"/>
+
+  <default>
+    <default class="hand">
+      <joint armature="0.1" damping="1"/>
+      <geom contype="1" conaffinity="0" group="1" rgba="0.8 0.82 0.85 1"/>
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04"/>
+      </default>
+      <default class="pad">
+        <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.004 0.045" friction="1 0.005 0.0001" condim="6"
+          solref="0.001 1" solimp="0.99 0.999 0.0001" rgba="0.2 0.2 0.2 1"/>
+      </default>
+    </default>
+    <!--HW:DEFAULT-->
+  </default>
+
+  <asset>
+    <!--HW:ASSET-->
+  </asset>
+
+  <worldbody>
+    <light pos="0.3 -0.4 1" dir="-0.3 0.4 -1" directional="true"/>
+    <geom name="table" type="plane" size="0.8 0.8 0.05" pos="0.4 0 0" contype="2" conaffinity="1" friction="1 0.005 0.0001"
+      solref="0.001 1" solimp="0.99 0.999 0.0001" rgba="0.55 0.55 0.56 1"/>
+    <body name="flange" pos="0.5 0 0.5" quat="0 1 0 0" childclass="hand">
+      <freejoint name="flange_j"/>
+      <inertial mass="2.5" pos="0 0 -0.02" diaginertia="0.02 0.02 0.01"/>
+      <geom name="flange" type="cylinder" size="0.045 0.02" pos="0 0 -0.02" rgba="0.35 0.36 0.38 1"/>
+      <body name="ft_link">
+        <site name="ft" size="0.005" group="4"/>
+        <body name="hand">
+          <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017"/>
+          <geom name="palm_c0" type="box" size="0.0316 0.102 0.018" pos="0 0 -0.008"/>
+          <geom name="palm_c1" type="box" size="0.0205 0.1005 0.028" pos="0 0 0.038"/>
+          <site name="tcp" pos="0 0 0.1034" size="0.003" group="4"/>
+          <body name="left_finger" pos="0 0 0.0584">
+            <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+            <joint name="finger_joint1" class="finger"/>
+            <geom name="finger1_c0" type="box" size="0.0105 0.012 0.01" pos="0 0.0145 0.01"/>
+            <geom name="finger1_c1" type="box" size="0.009 0.0035 0.017" pos="0 0.0115 0.0365"/>
+            <geom name="pad1" class="pad"/>
+          </body>
+          <body name="right_finger" pos="0 0 0.0584" quat="0 0 0 1">
+            <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+            <joint name="finger_joint2" class="finger"/>
+            <geom name="finger2_c0" type="box" size="0.0105 0.012 0.01" pos="0 0.0145 0.01"/>
+            <geom name="finger2_c1" type="box" size="0.009 0.0035 0.017" pos="0 0.0115 0.0365"/>
+            <geom name="pad2" class="pad"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <!--HW:WORLD-->
+  </worldbody>
+
+  <tendon>
+    <fixed name="grip_t">
+      <joint joint="finger_joint1" coef="1"/>
+      <joint joint="finger_joint2" coef="1"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <joint joint1="finger_joint1" joint2="finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1"/>
+  </equality>
+
+  <actuator>
+    <position name="grip" tendon="grip_t" kp="5000" kv="100" ctrlrange="0 0.08" forcerange="-60 60"/>
+  </actuator>
+
+  <sensor>
+    <force name="ft_force" site="ft"/>
+    <torque name="ft_torque" site="ft"/>
+    <!--HW:SENSOR-->
+  </sensor>
+</mujoco>

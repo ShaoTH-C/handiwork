@@ -1,0 +1,22 @@
+[package]
+name = "hw-skill"
+description = "Assembly skills, contact belief, behaviour tree"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+hw-types.workspace = true
+hw-arm.workspace = true
+hw-plan.workspace = true
+nalgebra.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+hw-scene.workspace = true

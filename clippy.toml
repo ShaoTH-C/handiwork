@@ -1,0 +1,15 @@
+disallowed-methods = [
+    { path = "f64::sin", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::cos", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::tan", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::sin_cos", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::asin", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::acos", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::atan", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::atan2", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::exp", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::ln", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::powf", reason = "hw_types::fm, same bits in wasm" },
+    { path = "f64::powi", reason = "multiply it out, same bits in wasm" },
+    { path = "f64::hypot", reason = "hw_types::fm, same bits in wasm" },
+]

@@ -1,0 +1,13 @@
+{
+  "scene": {
+    "board": { "pose": [0.52, 0, 0, 1, 0, 0, 0] },
+    "fixtures": [
+      { "name": "shaft_2", "kind": "shaft", "at": [-0.02, 0.0], "radius": 0.004, "height": 0.03, "neighbours": ["gear_s"] }
+    ],
+    "parts": [
+      { "name": "gear_m", "kind": "gear", "module": 0.002, "teeth": 20, "width": 0.012, "bore_clearance": 0.0005, "backlash": 0.0005, "pose": [0.46, 0.22, 0, 1, 0, 0, 0] }
+    ]
+  },
+  "goals": [ { "pred": "meshed", "part": "gear_m", "feature": "shaft_2" } ],
+  "options": { "search": "belief", "camera_error": 0.005 }
+}

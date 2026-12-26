@@ -1,0 +1,47 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "handiwork"
+version = "0.1.0"
+description = "Force-guided assembly with a Rust control core and MuJoCo experiments"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause"
+license-files = ["LICENSE", "assets/panda/LICENSE", "python/handiwork/assets/ur5e/LICENSE.*"]
+keywords = ["robotics", "assembly", "peg-in-hole", "impedance-control", "force-control", "mujoco"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.26", "mujoco==4.2.0"]
+
+[project.optional-dependencies]
+bench = ["matplotlib>=3.8"]
+test = ["pytest>=8", "matplotlib>=3.8"]
+
+[project.scripts]
+handiwork = "handiwork.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ShaoTH-C/handiwork"
+
+[tool.maturin]
+manifest-path = "crates/hw-py/Cargo.toml"
+module-name = "handiwork._core"
+python-source = "python"
+include = [
+    { path = "assets/panda/*", format = "sdist" },
+    { path = "jobs/*", format = "sdist" },
+]
+exclude = ["python/handiwork/_core.old*", "python/handiwork/_core.pyd", "python/handiwork/_core.abi3.so", "**/MUJOCO_LOG.TXT"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+
+[tool.ruff]
+line-length = 140
+src = ["python"]

@@ -1,0 +1,13 @@
+<mujoco model="handiwork">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.0005" cone="elliptic" impratio="30" integrator="implicitfast"/>
+  <default><!--HW:DEFAULT--></default>
+  <asset><!--HW:ASSET--></asset>
+  <worldbody>
+    <light pos="0.3 -0.4 1" dir="-0.3 0.4 -1" directional="true"/>
+    <geom name="table" type="plane" size="0.8 0.8 0.05" contype="2" conaffinity="1" friction="1 0.005 0.0001"
+      solref="0.001 1" solimp="0.99 0.999 0.0001" rgba="0.55 0.55 0.56 1"/>
+    <!--HW:WORLD-->
+  </worldbody>
+  <sensor><!--HW:SENSOR--></sensor>
+</mujoco>
