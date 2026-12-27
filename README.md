@@ -69,6 +69,10 @@ The sign selects the point farther along the direction of the lean. [The contact
 
 The controller normally rolls a 3° lean in 0.8 s. Once the lateral estimate is tight enough, it follows the estimated centre, straightens the peg and pushes toward the expected seat. A 5 N lateral probe checks that the part stays constrained before release. This provides a separate test for a part resting on the surface.
 
+![Hole search](docs/search.svg)
+
+*Figure 2. The first 800 ms of the [standalone search](examples/search_alone.py) in MuJoCo, with 0.05 mm radial clearance.* From 380 to 530 ms the lean direction rotates while the centre of pressure (a) barely moves. In that interval the estimated hole centre (b) shifts about 4 mm in the negative $x$ direction. The dotted lines mark the true coordinates.
+
 ## Paired insertion experiment
 
 ```sh
@@ -79,7 +83,7 @@ python bench/paired.py
 
 ![Insertion trials](docs/results.svg)
 
-*Figure 2. MuJoCo insertion at friction coefficient 0.3.* Each point is the median of five successful trials. Panel (a) measures simulated time from the first recorded lateral motion after hover to completion. Panel (b) sums the lateral distances between successive tip positions during fitting. The lines connect the three measured camera bounds.
+*Figure 3. MuJoCo insertion at friction coefficient 0.3.* Each point is the median of five successful trials. Panel (a) measures simulated time from the first recorded lateral motion after hover to completion. Panel (b) sums the lateral distances between successive tip positions during fitting. The lines connect the three measured camera bounds.
 
 Each row below contains five trials per method. Values are ordered **contact belief / spiral**. The peak column gives the largest reported force magnitude across the five trials.
 
